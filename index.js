@@ -1,5 +1,5 @@
 /**
- * dsh-whale-eyes — 给模型一只不截屏的眼睛。 0.3.0
+ * dsh-whale-eyes — 给模型一只不截屏的眼睛。 0.3.1
  *
  * 做三件事：
  *   1. 确保屏幕守护进程（PowerShell + UI Automation）在跑，不截屏

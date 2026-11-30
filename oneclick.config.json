@@ -1,0 +1,30 @@
+{
+  "name": "dsh-whale-eyes",
+  "version": "0.3.1",
+  "title": "鲸鱼的眼睛",
+  "summary": "给模型一双不截屏的眼睛：一次调用读回当前应用、窗口标题、焦点控件和打开窗口，压成 55～75 token 的纯文本摘要。",
+  "capabilities": [
+    "读前台应用、窗口标题、焦点控件、打开窗口列表",
+    "预算三档：25 / 60 / 220 token",
+    "密码框输出 [password]，密码管理器整条 [blocked]",
+    "可选读浏览器标签页（DevTools 协议），同样不截屏"
+  ],
+  "limits": [
+    "仅 Windows（依赖 UI Automation 与 Win32）",
+    "装完必须重启 DSH 才会出现 screen_sight",
+    "Electron / Chromium 只暴露窗口层，读标签页要浏览器自己开 --remote-debugging-port",
+    "中文标题按字符截断，… 是截断标记",
+    "不截屏、不上传、不读剪贴板；只走 127.0.0.1"
+  ],
+  "coworkers": [
+    { "plugin": "dsh-whale-gaze", "why": "eyes 读结构省 token，gaze 看画面；先判断在哪个应用，要细节再开 gaze" },
+    { "plugin": "dsh-whale-sight", "why": "看视频或长画面交给 sight，日常「在干嘛」用 eyes" },
+    { "plugin": "dsh-shiori-bridge", "why": "跨会话时先看一眼对面在哪个窗口，再决定 relay" },
+    { "plugin": "dsh-cortex", "why": "把「当时在用哪个应用」记进情景记忆" }
+  ],
+  "engines": [],
+  "next": "重启 DSH，然后在会话里问「我现在屏幕上是什么」或直接调 screen_sight。",
+  "tools": [
+    { "name": "screen_sight", "what": "读当前屏幕的结构化摘要；budget 控制长度（25/60/220），include_text 可读焦点输入框文字（密码框永不读）" }
+  ]
+}

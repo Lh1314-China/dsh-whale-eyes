@@ -2,6 +2,10 @@
 
 遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)；版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.3.1] — 2026-11-30
+
+发布卫生版：README 的轮询描述改为实际实现（socket 100 ms + 窗口变更 500 ms，不再全量重扫）；联用插件名改成 `dsh-cortex-memory`；头注释版本号对齐。
+
 ## [0.3.0] — 2026-11-16
 
 外部复核 0.2.2 后的一版。复核抓到的两条**不是性能问题，是安全问题**，这版按她的行号改。
